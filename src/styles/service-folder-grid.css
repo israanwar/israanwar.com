@@ -488,11 +488,14 @@
   justify-content: center;
 }
 .service-folder-card--leaf .service-price {
+  display: grid;
   min-height: 42px;
-  margin: 8px 0 0;
-  color: var(--folder-glow);
-  font-size: 13px;
-  line-height: 1.4;
+  margin: 10px 0 0;
+  color: var(--services-brand-lavender);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
 }
 .service-folder-card--leaf:focus-visible {
   outline: 2px solid var(--folder-glow);
@@ -523,7 +526,7 @@
   border: 1px solid var(--services-brand-border);
   border-radius: 50%;
   background: var(--services-brand-surface);
-  color: var(--folder-glow);
+  color: var(--services-brand-lavender);
   font: inherit;
   font-size: 24px;
   cursor: pointer;
@@ -586,8 +589,8 @@
   }
 
   .service-folder-card--leaf {
-    height: 280px;
-    min-height: 280px;
+    height: 286px;
+    min-height: 286px;
   }
 
   .service-folder-grid .service-folder-card .service-folder-stage {
@@ -604,10 +607,18 @@
   .service-folder-card .service-folder-meta h3 {
     height: auto;
     min-height: 54px;
-    font-size: 14px;
-    line-height: 1.3;
-    letter-spacing: -0.02em;
+    font-size: 15px;
+    font-weight: 750;
+    line-height: 1.18;
+    letter-spacing: -0.028em;
     overflow-wrap: anywhere;
+  }
+
+  .service-folder-card--leaf .service-price {
+    min-height: 40px;
+    margin-top: 9px;
+    font-size: 14px;
+    line-height: 1.35;
   }
 
   .service-folder-all-link { font-size: 12px; }

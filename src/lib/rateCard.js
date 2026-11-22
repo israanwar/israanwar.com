@@ -1,5 +1,46 @@
-// Parse the locked document directly: no separate copy of the prices to drift.
+// Parse the locked document directly, then apply the current public price revision.
 export const categorySlugs = ['web-development', 'mobile-app-development', 'ui-ux-design', 'search-optimization', 'ai-automation', 'branding-marketing-selling', 'content-creative', 'e-commerce-solutions', 'analytics-data-intelligence', 'digital-systems', 'strategy-digital-transformation', 'support-growth'];
+
+// Public price revision applied to the locked base rate card. The base document
+// remains useful as the commercial scope reference; these multipliers keep the
+// displayed starting prices aligned with the actual effort and responsibility.
+const PUBLIC_PRICE_MULTIPLIERS = {
+  'web-development': 1.75,
+  'mobile-app-development': 2.5,
+  'ui-ux-design': 1.5,
+  'search-optimization': 1.5,
+  'ai-automation': 2,
+  'branding-marketing-selling': 1.75,
+  'content-creative': 1.5,
+  'e-commerce-solutions': 2,
+  'analytics-data-intelligence': 2,
+  'digital-systems': 2,
+  'strategy-digital-transformation': 1.75,
+  'support-growth': 1.5,
+  packages: 1.5,
+};
+
+function revisedPrice({ category, kind, amount, unit }) {
+  if (amount === null) return null;
+
+  if (kind === 'addon') {
+    const minimums = {
+      project: 200000,
+      page: 250000,
+      article: 200000,
+      content: 200000,
+      product: 15000,
+      category: 75000,
+      event: 100000,
+      month: 750000,
+    };
+    return Math.ceil(Math.max(amount * 1.5, minimums[unit] || 200000) / 50000) * 50000;
+  }
+
+  const multiplier = PUBLIC_PRICE_MULTIPLIERS[category] || 1;
+  return Math.ceil((amount * multiplier) / 250000) * 250000;
+}
+
 export function parseRateCard(markdown) {
   let category = '', categoryName = '', section = '', kind = 'service', packages = false;
   const items = [];
@@ -16,7 +57,8 @@ export function parseRateCard(markdown) {
     const unit = price.includes('/') ? price.split('/')[1] : 'project';
     const monthly = unit === 'month';
     const minMonths = monthly && ((category === 'search-optimization') || name === 'SEO Maintenance' || (packages && /SEO/.test(name))) ? 3 : 1;
-    items.push({ id: `${category}:${section}:${name}`, category, categoryName, section, kind, name, price, amount, unit, monthly, minMonths, custom: amount === null, openEnded: price.includes('+') });
+    const revisedAmount = revisedPrice({ category, kind, amount, unit });
+    items.push({ id: `${category}:${section}:${name}`, category, categoryName, section, kind, name, price, amount: revisedAmount, baseAmount: amount, unit, monthly, minMonths, custom: amount === null, openEnded: price.includes('+') });
   }
   return items;
 }

@@ -62,13 +62,10 @@ export const SERVICE_FOLDER_VISUALS = [
 ];
 
 export function getServiceFolderVisual(slug, index = 0, total = 1) {
-  const parent = SERVICE_FOLDER_VISUALS.find(visual => visual.slug === slug) || SERVICE_FOLDER_VISUALS[0];
-  const base = parent.gradient.match(/#[0-9A-F]{6}/i)[0];
-  const position = total > 1 ? index / (total - 1) : 0.5;
-  const shade = 82 + position * 18;
-  const tint = 98 - position * 16;
+  // Service cards share one visual language across every category. Category
+  // colour is communicated by the content, not by changing the card palette.
   return {
-    gradient: `linear-gradient(145deg, color-mix(in srgb, ${base} ${shade}%, black), color-mix(in srgb, ${parent.accent} ${tint}%, white))`,
-    accent: parent.accent,
+    gradient: "linear-gradient(145deg, #fbfafc 0%, #eeeaf5 100%)",
+    accent: "#d7c9ff",
   };
 }
